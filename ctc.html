@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTC Controller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-800 mb-3">Control Torque Controllers</h1>
+    </header>
+
+    <!-- Contenido Principal -->
+    <div class="grid md:grid-cols-2 gap-10 bg-white rounded-2xl shadow-lg p-8">
+      
+      <!-- Galería -->
+      <div class="flex flex-col h-full space-y-5">
+        <h2 class="text-2xl font-semibold text-gray-800">Photos</h2>
+        
+        <!-- Imagen Principal -->
+        <div class="relative w-full rounded-xl overflow-hidden cursor-pointer group flex-grow bg-gray-900"
+             onclick="expandImage('img/ctc/dlm_graph.png')">
+          <img id="mainMedia" src="img/ctc/dlm_graph.png" 
+               alt="Principal" 
+               class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105">
+        </div>
+
+        <!-- Miniaturas -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all"
+               onclick="expandImage('img/ctc/math.jpeg')">
+            <img src="img/ctc/math.jpeg" alt="Miniatura 1" class="w-full h-full object-cover">
+          </div>
+          
+          <!-- VIDEO MINIATURA -->
+          <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all relative"
+               onclick="expandVideo('img/ctc/MARIO1.mp4')">
+            <video class="w-full h-full object-cover" muted loop autoplay>
+              <source src="img/ctc/MARIO1.mp4" type="video/mp4">
+            </video>
+            <!-- Icono de play -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <svg class="w-12 h-12 text-white opacity-70" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all"
+               onclick="expandImage('img/ctc/diagram.png')">
+            <img src="img/ctc/diagram.png" alt="Miniatura 2" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="space-y-6 flex flex-col justify-center h-full">
+        <div class="text-center">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Description</h2>
+          <p class="text-gray-900 leading-relaxed mb-3">
+            Custom-built Computed Torque Control (CTC) implementation for a dual-link manipulator with full mathematical derivation from first principles
+          </p>
+        </div>
+
+        <!-- Características -->
+        <div class="text-center">
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">Goals</h3>
+          <ul class="space-y-2 inline-block text-left">
+            <li class="flex items-start"><span class="text-gray-900 mr-2">1.</span><span class="text-gray-900">Derived inverse kinematics and Computed complete dynamic model </span></li>
+      <li class="flex items-start">
+        <span class="text-gray-900 mr-2">2.</span>
+        <span class="text-gray-900">Developed CTC algorithm with manual calculation of all control law components</span>
+      </li>
+        <li class="flex items-start">
+        <span class="text-gray-900 mr-2">3.</span>
+        <span class="text-gray-900">Full ROS Noetic integration with real-time trajectory tracking</span>
+      </li>
+          
+          </ul>
+        </div>
+
+        <!-- Tecnologías -->
+        <div class="text-center">
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">Tech</h3>
+          <div class="flex flex-wrap gap-2 justify-center">
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">ROS</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Python</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">CTC Control</span>
+
+          </div>
+        </div>
+
+        <!-- Botón -->
+        <div class="pt-4">
+          <button onclick="window.location.href='ros.html'" class="w-full py-3 bg-gray-100 text-black rounded-lg hover:scale-105 transition-transform duration-300 font-medium">
+            Return
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Imagen -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50">
+    <button class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300 transition-colors" onclick="closeModal()">&times;</button>
+    <img id="modalImage" src="" alt="Imagen expandida" class="max-w-[90vw] max-h-[90vh] object-contain rounded-lg">
+  </div>
+
+  <!-- Modal Video -->
+  <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50">
+    <button class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300 transition-colors" onclick="closeVideoModal()">&times;</button>
+    <video id="modalVideo" class="max-w-[90vw] max-h-[90vh] rounded-lg" controls autoplay>
+      <source src="" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+  </div>
+
+  <script>
+    function expandImage(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      modalImage.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function expandVideo(src) {
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      modalVideo.querySelector('source').src = src;
+      modalVideo.load();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      modalVideo.pause();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Cerrar modales con ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeVideoModal();
+      }
+    });
+  </script>
+</body>
+</html>

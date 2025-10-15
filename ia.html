@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Projects - Innovation Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .projectos{
+            background: radial-gradient(135deg, white 15%, bg-green-100 );
+            background-clip: text;
+
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite
+        }
+        
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(102, 126, 234, 0.8);
+            }
+        }
+        
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            transform: translateY(0);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .tech-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .neural-network {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+        
+        .node {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        .line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            animation: flow 4s ease-in-out infinite;
+        }
+        
+        @keyframes flow {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-green-900 to-slate-900 min-h-screen text-white overflow-x-hidden">
+    <!-- Neural Network Background -->
+    <div class="neural-network">
+        <div class="node" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="node" style="top: 20%; left: 80%; animation-delay: 0.5s;"></div>
+        <div class="node" style="top: 60%; left: 20%; animation-delay: 1s;"></div>
+        <div class="node" style="top: 80%; left: 70%; animation-delay: 1.5s;"></div>
+        <div class="node" style="top: 30%; left: 50%; animation-delay: 2s;"></div>
+        <div class="line" style="top: 10%; left: 10%; width: 200px; transform: rotate(45deg); animation-delay: 0.2s;"></div>
+        <div class="line" style="top: 20%; left: 60%; width: 150px; transform: rotate(-30deg); animation-delay: 0.7s;"></div>
+        <div class="line" style="top: 50%; left: 30%; width: 180px; transform: rotate(60deg); animation-delay: 1.2s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <!-- <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center pulse-glow"> -->
+                        <!-- <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"> -->
+                            <!-- <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/> -->
+                        <!-- </svg> -->
+                    </div>
+                    <!-- <span class="text-xl font-bold gradient-text">RoboticsLab</span> -->
+                </div>
+                <a href="index.html" class="px-6 py-2 bg-white/10 rounded-full hover:bg-white/20 transition-all duration-300 backdrop-blur-sm">
+                    ← Return
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-6xl md:text-8xl font-black mb-6">
+                <span class="gradient-text">AI</span><br>
+                <span class="text-white">PROJECTS</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                AI and Academic Achievements
+            </p>
+            
+            <!-- Tech Stack Pills -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <span class="tech-tag px-6 py-3 bg-white/10 rounded-full backdrop-blur-sm">ROS</span>
+                <span class="tech-tag px-6 py-3 bg-white/10 rounded-full backdrop-blur-sm">Python</span>
+                <span class="tech-tag px-6 py-3 bg-white/10 rounded-full backdrop-blur-sm">OpenCV</span>
+                <span class="tech-tag px-6 py-3 bg-white/10 rounded-full backdrop-blur-sm">Flow Matching Models</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+<!-- Projects Grid -->
+<section class="px-6 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-16 projectos">AI Projects</h2>
+        
+        <div class="flex flex-wrap justify-center gap-8">
+            <!-- Project 1 -->
+            <div class="project-card glass-effect rounded-3xl overflow-hidden group w-full max-w-sm">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-red-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <!-- Imagen grande -->
+                <div class="relative h-48 overflow-hidden">
+                    <img src="img/AI/ICRA1.jpeg" alt="Omnidirectional Robot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                </div>
+                
+                <!-- Contenido -->
+                <div class="relative z-10 p-8">
+                    <h3 class="text-2xl font-bold mb-4">ICRA 2025</h3>
+                    <p class="text-gray-300 mb-6">Late-Breaking-Results for ICRA Atlanta 2025: Generative FLow Matching Algorithm for Local Planner trajectories </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-orange-500/20 rounded-full text-sm">Pytorch</span>
+                        <span class="px-3 py-1 bg-yellow-500/20 rounded-full text-sm">Flow Matching</span>
+                        <span class="px-3 py-1 bg-yellow-500/20 rounded-full text-sm">Local Planner</span>
+                    </div>
+                    <button 
+                        onclick="window.open('icra.html', '_blank')" 
+                        class="w-full py-3 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl hover:scale-105 transition-transform duration-300">
+                        See more
+                    </button>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card glass-effect rounded-3xl overflow-hidden group w-full max-w-sm">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-red-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <!-- Imagen grande -->
+                <div class="relative h-48 overflow-hidden">
+                    <img src="img/AI/projects/digitrecog.png" alt="Omnidirectional Robot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                </div>
+                
+                <!-- Contenido -->
+                <div class="relative z-10 p-8">
+                    <h3 class="text-2xl font-bold mb-4">AI and Computer Vision</h3>
+                    <p class="text-gray-300 mb-6">Classification, A* , Digit Recognizer, Noise to Pet Generator, Soccer Analyser, Volleyball analyser (in progress ...) </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-orange-500/20 rounded-full text-sm">Pytorch</span>
+                        <span class="px-3 py-1 bg-yellow-500/20 rounded-full text-sm">Ultralytics/YOLO</span>
+                        <span class="px-3 py-1 bg-yellow-500/20 rounded-full text-sm">Segmentation</span>
+                    </div>
+                    <button 
+                        onclick="window.open('ai_proj.html', '_blank')" 
+                        class="w-full py-3 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl hover:scale-105 transition-transform duration-300">
+                        See more
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Project card interactions
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.floating-animation');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Dynamic neural network animation
+        function createNode() {
+            const node = document.createElement('div');
+            node.className = 'node';
+            node.style.top = Math.random() * 100 + '%';
+            node.style.left = Math.random() * 100 + '%';
+            node.style.animationDelay = Math.random() * 3 + 's';
+            document.querySelector('.neural-network').appendChild(node);
+            
+            setTimeout(() => {
+                node.remove();
+            }, 6000);
+        }
+
+        setInterval(createNode, 2000);
+    </script>
+</body>
+</html>

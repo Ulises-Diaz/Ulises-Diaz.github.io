@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">Machine Learning and AI projects</h1>
+        </header>
+
+        <!-- Contenido Principal -->
+        <div class="grid md:grid-cols-2 gap-8 bg-white rounded-2xl shadow-lg p-8">
+            
+            <!-- Galería -->
+            <div class="space-y-4">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Photos</h2>
+                
+                <!-- Video Principal -->
+                <div class="relative aspect-video bg-gray-200 rounded-lg overflow-hidden group cursor-pointer" onclick="expandVideo('img/AI/projects/output_video.mp4')">
+                    <video class="w-full h-full object-cover" muted loop autoplay>
+                        <source src="img/AI/projects/output_video.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+                
+                <!-- Modal para expandir imagen/video -->
+                <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50" onclick="closeModal()">
+                    <button class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300 transition-colors" onclick="closeModal()">&times;</button>
+                    <img id="modalImage" src="" alt="Imagen expandida" class="max-w-[90vw] max-h-[90vh] object-contain hidden">
+                    <video id="modalVideo" class="max-w-[90vw] max-h-[90vh] object-contain hidden" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- Miniaturas -->
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/A-star.png')">
+                        <img src="img/AI/projects/A*.png" 
+                             alt="Miniatura 1" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/digit.png')">
+                        <img src="img/AI/projects/digit.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandVideo('img/AI/projects/ouput20251014_140806(1).mp4')">
+                        <video class="w-full h-full object-cover" muted loop autoplay>
+                            <source src="img/AI/projects/ouput20251014_140806(1).mp4" type="video/mp4">
+                            Tu navegador no soporta el elemento de video.
+                        </video>
+                    </div>
+
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/flow1.png')">
+                        <img src="img/AI/projects/flow1.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+
+
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/flow2.png')">
+                        <img src="img/AI/projects/flow2.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/flow3.png')">
+                        <img src="img/AI/projects/flow3.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/flow4.png')">
+                        <img src="img/AI/projects/flow4.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+
+
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/projects/flow5.png')">
+                        <img src="img/AI/projects/flow5.png"
+                            alt="Miniatura 2"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="space-y-6">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Description</h2>
+                    <p class="text-gray-900 leading-relaxed mb-4">
+                        Computer vision and generative AI projects implemented in Python. Progression from foundational neural network architectures to advanced deep learning models, spanning classification, object detection, tracking, and generative modeling techniques.
+                    </p>
+                </div>
+
+                <!-- Características -->
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Key Contributions</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <span class="text-gray-900 mr-2">1.</span>
+                            <span class="text-gray-900">CNN from scratch for digit recognition using the MNIST, implementing backpropagation and gradient descent</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gray-900 mr-2">2.</span>
+                            <span class="text-gray-900">YOLO models for real-time sport match analysis, integrating player tracking, ball trajectory prediction, and performance metrics extraction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gray-900 mr-2">3.</span>
+                            <span class="text-gray-900">Implemented a conditional Flow Matching generative model in PyTorch for synthesizing realistic pet images</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gray-900 mr-2">4.</span>
+                            <span class="text-gray-900">Implemented an A* algorithm for Optimal Path Generator</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Botón -->
+                <div class="pt-4">
+                    <button onclick="window.location.href='ia.html'" class="w-full py-3 bg-gray-100 text-black rounded-lg hover:scale-105 transition-transform duration-300 font-medium">
+                        Return
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function expandImage(src) {
+            if (src) {
+                const modal = document.getElementById('imageModal');
+                const modalImage = document.getElementById('modalImage');
+                const modalVideo = document.getElementById('modalVideo');
+                
+                modalVideo.classList.add('hidden');
+                modalVideo.pause();
+                
+                modalImage.src = src;
+                modalImage.classList.remove('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+        
+        function expandVideo(src) {
+            if (src) {
+                const modal = document.getElementById('imageModal');
+                const modalImage = document.getElementById('modalImage');
+                const modalVideo = document.getElementById('modalVideo');
+                
+                modalImage.classList.add('hidden');
+                
+                modalVideo.querySelector('source').src = src;
+                modalVideo.load();
+                modalVideo.classList.remove('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                modalVideo.play();
+            }
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const modalVideo = document.getElementById('modalVideo');
+            
+            modalVideo.pause();
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

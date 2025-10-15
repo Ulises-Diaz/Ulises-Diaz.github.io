@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ulises Díaz | Portafolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-slide-in-left { animation: slideInLeft 0.8s ease-out forwards; }
+    .animate-slide-in-right { animation: slideInRight 0.8s ease-out forwards; }
+    
+    .professional-gradient {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .skill-tag {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .profile-image-container {
+      position: relative;
+      transition: all 0.4s ease;
+    }
+    
+    .profile-image-container:hover {
+      transform: scale(1.02);
+    }
+    
+    .profile-image-container::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, #10b981, #059669, #047857);
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .profile-image-container:hover::before {
+      opacity: 0.7;
+    }
+    
+    .research-item {
+      border-left: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .research-item:hover {
+      border-left-color: #fbbf24;
+      transform: translateX(4px);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-serif">
+
+  <!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 w-full shadow-md z-50 transition-all duration-500 bg-gray-200">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold uppercase">
+      <a href="#home" class="text-sm sm:text-sm md:text-xl font-thin font-mono text-gray-800 hover:text-red-500 transition-colors duration-300">Uli :)</a>
+    </h1>
+    <ul class="flex space-x-6 text-sm font-semibold">
+      <li><a href="#home" class="nav-link md:text-xl font-thin font-mono transition-colors duration-300 text-gray-800 hover:text-red-500">Home</a></li>
+      <li><a href="#About" class="nav-link md:text-xl font-thin font-mono transition-colors duration-300 text-gray-800 hover:text-red-500">About</a></li>
+      <li><a href="#projects" class="nav-link md:text-xl font-thin font-mono transition-colors duration-300 text-gray-800 hover:text-red-500">Projects</a></li>
+      <li><a href="#contact" class="nav-link md:text-xl font-thin font-mono transition-colors duration-300 text-gray-800 hover:text-red-500">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="snap-y snap-mandatory overflow-y-scroll h-screen scroll-smooth pt-32">
+
+    <!-- SECCIÓN 1: HOME -->
+<section id="home" class="min-h-screen snap-start flex flex-col items-center justify-center text-center px-4 bg-gray-100">
+    <img src="img/AI/ICRA.jpeg" alt="Profile" class="w-32 h-32 rounded-full shadow-lg mb-6 object-cover">
+    <h2 class="text-6xl md:text-8xl font-semibold text-green-950">Ulises Diaz</h2>
+    <h3 class="text-2xl font-bold text-green-900 mt-2">Nuevo León, México</h3>
+    <p class="mt-4 text-lg max-w-xl">
+        Mechatronic Student at Tecnológico de Monterrey and Electrical and Computer Science Engineer at Hochschule Zittau/Görlitz. Passionate about robotics, AI, teaching and apples.
+    </p>
+</section>
+
+    <!-- SECCIÓN ABOUT PROFESIONAL -->
+<section id="About" class="min-h-screen flex items-center justify-center snap-start professional-gradient text-white px-6 md:px-20 py-16 relative">
+  <div class="max-w-7xl mx-auto w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full items-center">
+      
+      <!-- Columna 1: Foto -->
+      <div class="lg:col-span-4 animate-slide-in-left">
+        <div class="text-center lg:text-left">
+          <div class="profile-image-container inline-block mb-8">
+            <img src="img/AI/ICRA.jpeg" alt="Ulises Diaz Profile"
+                 class="w-56 h-56 lg:w-72 lg:h-72 rounded-full object-cover shadow-2xl">
+            <div class="absolute -bottom-2 -right-2 bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg">
+              📍 Monterrey, MX
+            </div>
+          </div>
+          
+          <!-- personal information -->
+          <div class="glass-card rounded-xl p-6 space-y-4">
+            <div class="border-b border-white/10 pb-4">
+              <h3 class="text-2xl font-light text-gradient mb-2">Ulises Díaz</h3>
+              <p class="text-emerald-300 text-sm font-medium">Mechatronic Engineering Student with Passion in AI </p>
+            </div>
+            
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-start">
+                <span class="text-gray-300">Education:</span>
+                <span class="text-white font-medium">CIDEB International baccalaureate </span>
+              </div>
+              <div class="flex justify-end items-start">
+                <span class="text-white font-medium">Mecatronich Engineer at Tecnologico de Monterrey</span>
+              </div>
+              <div class="flex justify-end items-start">
+                <span class="text-white font-medium">CS and Electrical Engineer at Hochschule Z/G</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-300">Focus:</span>
+                <span class="text-white font-medium">AI and Robotics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Columna Principal -->
+      <div class="lg:col-span-5 animate-fade-in-up space-y-8" style="animation-delay: 0.2s;">
+        <!-- Título -->
+        <div>
+          <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-4">About Me</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-emerald-200 to-yellow-800 mb-6"></div>
+        </div>
+        
+        <div class="space-y-6 text-gray-100 leading-relaxed">
+          <p class="text-lg">
+            I am <span class="text-green-100 font-semibold">Mecathronic Engineer </span>  at Tecnologico De Monterrey with focus on Artificial Intelligence and Robotics. 
+            My Passion relies on helping and teaching others to learn this area.  
+          </p>
+          
+          <p class = "text-lg">
+            Currently woring on 
+            <span class="text-green-100 ">Reinforcement Learning</span> and
+            <span class="text-green-100 ">Flow Matching</span>, models, uniting Mathematical Background with real applications
+          </p>
+        </div>
+        
+        <!--CV-->
+        <div class="flex gap-4 pt-4 flex-wrap justify-center">
+            <!-- CV en Inglés -->
+            <a href="CV-1.pdf" download
+            class="inline-flex items-center bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Download CV (English)
+            </a>
+
+            <!-- CV en Alemán -->
+            <a href="CV-2.pdf" download
+            class="inline-flex items-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                    Lebenslauf herunterladen
+            </a>
+        </div>
+      </div>
+      
+      <!-- Columna 3: Habilidades y Expertise -->
+      <div class="lg:col-span-3 animate-slide-in-right space-y-6" style="animation-delay: 0.4s;">
+        
+        <!-- Tecnologías -->
+        <div class="glass-card rounded-xl p-6">
+          <h4 class="text-emerald-300 font-semibold text-lg mb-4 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            FrameWorks and Languages
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag bg-blue-900/50 text-blue-200 px-3 py-1 rounded-md text-sm border border-blue-700/30">Python</span>
+            <span class="skill-tag bg-orange-900/50 text-orange-200 px-3 py-1 rounded-md text-sm border border-orange-700/30">C++</span>
+            <span class="skill-tag bg-purple-900/50 text-purple-200 px-3 py-1 rounded-md text-sm border border-purple-700/30">ROS</span>
+            <span class="skill-tag bg-green-900/50 text-green-200 px-3 py-1 rounded-md text-sm border border-green-700/30">OpenCV</span>
+            <span class="skill-tag bg-red-900/50 text-red-200 px-3 py-1 rounded-md text-sm border border-red-700/30">Machine Learning</span>
+            <span class="skill-tag bg-yellow-900/50 text-yellow-200 px-3 py-1 rounded-md text-sm border border-yellow-700/30">Control Systems</span>
+            <span class="skill-tag bg-orange-700 text-orange-00 px-3 py-1 rounded-md text-sm border border-yellow-700/30">Pytorch</span>
+            <span class="skill-tag bg-purple-800 text-yellow-200 px-3 py-1 rounded-md text-sm border border-yellow-700/30">Github</span>
+
+          </div>
+        </div>
+        
+        
+        <div class="glass-card rounded-xl p-6">
+          <h4 class="text-green-100 font-semibold text-lg mb-4 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+            Interest
+          </h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center font-semibold text-gray-300 hover:text-white transition-colors">
+              <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+              Autonomous Robots
+            </li>
+            <li class="flex items-center font-semibold text-gray-300 hover:text-white transition-colors">
+              <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+              Teaching Technology
+            </li>
+            <li class="flex items-center font-semibold text-gray-300 hover:text-white transition-colors">
+              <div class="w-2 h-2 bg-purple-400 rounded-full mr-3"></div>
+              AI Agents
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Investigación Actual -->
+        <div class="glass-card rounded-xl p-6">
+          <h4 class="text-blue-200 font-semibold text-lg mb-4 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+            </svg>
+            Currently Researching in: 
+          </h4>
+          <div class="space-y-3">
+            <div class="research-item p-3 rounded-lg bg-white/5">
+              <div class="text-green-200 font-semibold text-sm">Flow Matching with Reinforcement Learning</div>
+              <div class="text-gray-200 text-xs">Generative Models for Decision Tacking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+    <!-- SECCIÓN 2: PROYECTOS -->
+<section id="projects" class="min-h-screen snap-start flex flex-col justify-center bg-white px-6 py-20">
+  <div class="max-w-7xl mx-auto w-full">
+    <h2 class="text-5xl font-bold text-center text-green-950 mb-4">Projects and Experience</h2>
+    <p class="text-center text-gray-600 mb-16 text-lg">Exploring the intersection of robotics, AI, and social impact</p>
+    
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- CARD 1 -->
+      <div onclick="window.open('smalc.html', '_blank')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+        <div class="relative overflow-hidden h-56">
+          <img src="img/Smalc.jpeg" alt="Smalc" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-1 h-6 bg-green-600 rounded-full"></div>
+            <h3 class="text-2xl font-bold text-green-950">Social Service</h3>
+          </div>
+          <p class="text-gray-600 leading-relaxed">My commitment with community development and social impact initiatives</p>
+          <div class="mt-4 flex items-center text-green-600 font-semibold text-sm group-hover:gap-2 transition-all">
+            <span>Learn more</span>
+            <span class="transform translate-x-0 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div onclick="window.open('ros.html', '_blank')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+        <div class="relative overflow-hidden h-56">
+          <img src="img/SLAM.jpg" alt="SLAM" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-1 h-6 bg-green-600 rounded-full"></div>
+            <h3 class="text-2xl font-bold text-green-950">Robotics</h3>
+          </div>
+          <p class="text-gray-600 leading-relaxed">Advanced robotics systems, SLAM implementations, and autonomous navigation</p>
+          <div class="mt-4 flex items-center text-green-600 font-semibold text-sm group-hover:gap-2 transition-all">
+            <span>Learn more</span>
+            <span class="transform translate-x-0 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div onclick="window.open('ia.html', '_blank')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+        <div class="relative overflow-hidden h-56">
+          <img src="img/AI/ICRA1.jpeg" alt="IA" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-1 h-6 bg-green-600 rounded-full"></div>
+            <h3 class="text-2xl font-bold text-green-950">Artificial Intelligence</h3>
+          </div>
+          <p class="text-gray-600 leading-relaxed">Deep learning, computer vision, and research presented at ICRA</p>
+          <div class="mt-4 flex items-center text-green-600 font-semibold text-sm group-hover:gap-2 transition-all">
+            <span>Learn more</span>
+            <span class="transform translate-x-0 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- SECCIÓN 3: CONTACTO -->
+    <section id="contact" class="min-h-screen snap-start flex flex-col justify-center bg-green-950 text-center px-6 py-20">
+      <h2 class="text-4xl font-bold mb-8 text-gray-200">Contact</h2>
+      <p class="text-white text-lg mb-6">
+        Contact me : <a href="mailto:usilesduaz@proton.me" class="text-blue-100 hover:underline">usilesduaz@proton.me</a>
+      </p>
+
+      <div class="flex justify-center flex-wrap gap-6 mt-6">
+
+        <a href="https://github.com/Ulises-Diaz" target="_blank"
+          class="bg-purple-100 text-purple-900 border border-purple-900 px-7 py-4 rounded-lg hover:bg-purple-200 transition">
+          GitHub
+        </a>
+
+        <a href="https://www.youtube.com/@AlanUlisesDiazArenas/videos" target="_blank"
+          class="bg-red-700 text-white px-7 py-4 rounded-lg hover:bg-red-800 transition">
+          YouTube
+        </a>
+
+        <a href="https://medium.com/@a00837223" target="_blank"
+          class="bg-gray-700 text-white px-7 py-4 rounded-lg hover:bg-black transition">
+          Medium
+        </a>
+
+        <a href="https://www.linkedin.com/in/alan-ulises-d%C3%ADaz-arenas-1a3aa4303/" target="_blank"
+          class="bg-blue-100 text-blue-900 border border-blue-900 px-7 py-4 rounded-lg hover:bg-blue-200 transition">
+          LinkedIn
+        </a>
+
+        <a href="https://x.com/Ulissdiaz" target="_blank"
+          class="bg-black text-white rounded-lg px-7 py-4  hover:bg-gray-900 hover:border transition hover:border-white ">
+          X
+        </a>
+
+      
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTÓN FLOTANTE -->
+  <a href="#home" class="fixed bottom-6 right-6 bg-gray-800 text-white p-3 rounded-full shadow-md hover:bg-gray-700 transition" title="Return">
+    ↑
+  </a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const logoLink = nav.querySelector('h1 a');
+
+  // Mapea estilos por sección
+  const sectionNavStyles = {
+    home: {
+      nav: "bg-gray-200 shadow-md",
+      link: "text-gray-800 hover:text-red-500",
+      logo: "text-gray-800 hover:text-red-500"
+    },
+    About: {
+      nav: "bg-green-950 shadow-md",
+      link: "text-white hover:text-yellow-300",
+      logo: "text-white hover:text-yellow-300"
+    },
+    projects: {
+      nav: "bg-white shadow-md",
+      link: "text-green-900 hover:text-red-500",
+      logo: "text-green-900 hover:text-red-500"
+    },
+    contact: {
+      nav: "bg-green-950 shadow-md",
+      link: "text-white hover:text-yellow-300",
+      logo: "text-white hover:text-yellow-300"
+    }
+  };
+
+
+// Cambia el color del nav bar
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          const styles = sectionNavStyles[id];
+
+          if (styles) {
+            // Cambia clases del navbar
+            nav.className = "fixed top-0 left-0 w-full z-50 transition-all duration-500 " + styles.nav;
+
+            // Cambia los estilos de los links del nav
+            navLinks.forEach((link) => {
+              link.className = "nav-link md:text-xl font-thin font-mono transition-colors duration-300 " + styles.link;
+            });
+
+            // Cambia el estilo del logo
+            logoLink.className = "text-sm sm:text-sm md:text-xl font-thin font-mono transition-colors duration-300 " + styles.logo;
+          }
+        }
+      });
+    },
+    { 
+      threshold: 0.3,
+      rootMargin: '-100px 0px -100px 0px'
+    }
+  );
+
+  // Observa cada sección
+  document.querySelectorAll('section').forEach((section) => {
+    observer.observe(section);
+  });
+});
+</script>
+
+</body>
+</html>

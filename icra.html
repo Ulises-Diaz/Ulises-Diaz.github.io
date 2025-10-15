@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICRA 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">Flow Matching Trajectory Generator</h1>
+        </header>
+
+        <!-- Contenido Principal -->
+        <div class="grid md:grid-cols-2 gap-8 bg-white rounded-2xl shadow-lg p-8">
+            
+            <!-- Galería -->
+            <div class="space-y-4">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Photos</h2>
+                
+                <!-- Imagen/Video Principal -->
+                <div class="relative aspect-video bg-gray-200 rounded-lg overflow-hidden group cursor-pointer" onclick="expandImage('img/AI/ICRA1.jpeg')">
+                    <img id="mainMedia" src="img/AI/ICRA1.jpeg" 
+                         alt="Principal" 
+                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                </div>
+                
+                <!-- Modal para expandir imagen -->
+                <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50" onclick="closeModal()">
+                    <button class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300 transition-colors" onclick="closeModal()">&times;</button>
+                    <img id="modalImage" src="" alt="Imagen expandida" class="max-w-[90vw] max-h-[90vh] object-contain">
+                </div>
+
+                <!-- Miniaturas -->
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/ICRA2.jpeg')">
+                        <img src="img/AI/ICRA2.jpeg" 
+                             alt="Miniatura 1" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/ICRA3.jpeg')">
+                        <img src="img/AI/ICRA3.jpeg" 
+                             alt="Miniatura 2" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-blue-500 transition-all" onclick="expandImage('img/AI/results.png')">
+                        <img src="img/AI/results.png" 
+                             alt="Miniatura 2" 
+                             class="w-full h-full object-cover">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="space-y-6">
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Description</h2>
+                <p class="text-gray-900 leading-relaxed mb-4">
+                Advanced local trajectory generation system using Generative Flow Matching algorithms for autonomous navigation. Our approach leverages deep learning to produce smooth, collision-free paths in real-time.
+                </p>
+                <p class="text-gray-900 leading-relaxed">
+                Built from scratch with custom 1D U-Net architecture, Flow Matching class implementation, and multimodal perception pipeline supporting both RGB and RGB-D sensor inputs.
+                </p>
+            </div>
+
+            <!-- Características -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">Key Contributions</h3>
+                <ul class="space-y-2">
+                <li class="flex items-start">
+                    <span class="text-gray-900 mr-2">1.</span>
+                    <span class="text-gray-900">Custom 1D U-Net model design optimized for trajectory generation</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-gray-900 mr-2">2.</span>
+                    <span class="text-gray-900">Flow Matching class implementation with Optimal Transport theory</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-gray-900 mr-2">3.</span>
+                    <span class="text-gray-900">Multimodal fusion pipeline for RGB and depth-based perception</span>
+                </li>
+                </ul>
+            </div>
+
+                            <!-- Botón -->
+                            <div class="pt-4">
+                                <button onclick="window.location.href='ia.html'" class="w-full py-3 bg-gray-100 text-black rounded-lg hover:scale-105 transition-transform duration-300 font-medium">
+                                    Return
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <script>
+        function expandImage(src) {
+            if (src) {
+                const modal = document.getElementById('imageModal');
+                const modalImage = document.getElementById('modalImage');
+                
+                modalImage.src = src;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
